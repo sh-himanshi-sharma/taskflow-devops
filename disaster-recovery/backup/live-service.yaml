@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"taskflow-service","namespace":"default"},"spec":{"ports":[{"nodePort":30080,"port":5000,"targetPort":5000}],"selector":{"app":"taskflow"},"type":"NodePort"}}
+  creationTimestamp: "2026-11-20T16:28:17Z"
+  name: taskflow-service
+  namespace: default
+  resourceVersion: "773"
+  uid: a0ce8d24-54fa-44c0-8f97-7c235a5db931
+spec:
+  clusterIP: 10.99.236.148
+  clusterIPs:
+  - 10.99.236.148
+  externalTrafficPolicy: Cluster
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - nodePort: 30080
+    port: 5000
+    protocol: TCP
+    targetPort: 5000
+  selector:
+    app: taskflow
+  sessionAffinity: None
+  type: NodePort
+status:
+  loadBalancer: {}

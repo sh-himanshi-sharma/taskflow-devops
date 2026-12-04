@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: "3"
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"taskflow","namespace":"default"},"spec":{"replicas":2,"selector":{"matchLabels":{"app":"taskflow"}},"template":{"metadata":{"labels":{"app":"taskflow"}},"spec":{"containers":[{"image":"taskflow:1.0","imagePullPolicy":"Never","name":"taskflow","ports":[{"containerPort":5000}]}]}}}}
+  creationTimestamp: "2026-11-20T16:28:11Z"
+  generation: 5
+  name: taskflow
+  namespace: default
+  resourceVersion: "1396"
+  uid: 6871039b-c0ae-47c0-8aae-2188979af330
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 2
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: taskflow
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: taskflow
+    spec:
+      containers:
+      - image: taskflow:1.0
+        imagePullPolicy: Never
+        name: taskflow
+        ports:
+        - containerPort: 5000
+          protocol: TCP
+        resources: {}
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+status:
+  availableReplicas: 2
+  conditions:
+  - lastTransitionTime: "2026-11-20T16:29:45Z"
+    lastUpdateTime: "2026-11-20T16:29:45Z"
+    message: Deployment has minimum availability.
+    reason: MinimumReplicasAvailable
+    status: "True"
+    type: Available
+  - lastTransitionTime: "2026-11-20T16:28:11Z"
+    lastUpdateTime: "2026-11-20T16:32:29Z"
+    message: ReplicaSet "taskflow-6b9c896975" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: "True"
+    type: Progressing
+  observedGeneration: 5
+  readyReplicas: 2
+  replicas: 2
+  terminatingReplicas: 0
+  updatedReplicas: 2
